@@ -1,5 +1,5 @@
 const { authService } = require("../services/auth.service");
-const { mongoAdapter } = require("../config/authAdapter");
+const { authAdapter } = require("../config/auth.js");
 
 class AuthController {
   async register(req, res) {
@@ -59,7 +59,7 @@ class AuthController {
 
       console.log("Decoded JWT Payload:", payload);
 
-      const user = await mongoAdapter.findUserById(payload.sub);
+      const user = await authAdapter.findUserById(payload.sub);
       if (!user) throw new Error("User not found");
 
       res.json({ user });
